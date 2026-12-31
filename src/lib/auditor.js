@@ -17,6 +17,7 @@ const RECORRENTE = /pix autom[aá]tico|d[eé]bito autom[aá]tico|assinatura|mens
 function numero(valor) {
   if (typeof valor === "number") return Number.isFinite(valor) ? valor : null;
   const limpo = String(valor ?? "").replace(/R\$/g, "").trim();
+  if (!limpo) return null;
   const normalizado = limpo.includes(",") ? limpo.replace(/\./g, "").replace(",", ".") : limpo;
   const n = Number(normalizado);
   return Number.isFinite(n) ? n : null;
