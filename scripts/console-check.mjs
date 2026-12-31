@@ -61,10 +61,11 @@ try {
   page.on("pageerror", (erro) => mensagens.push(`pageerror: ${erro.message}`));
   page.on("requestfailed", (req) => mensagens.push(`requestfailed: ${req.url()}`));
   await page.goto(`http://127.0.0.1:${porta}/`, { waitUntil: "networkidle" });
-  await page.click('[data-exemplo="vulneravel"]');
-  await page.waitForSelector("#painel:not([hidden])");
-  await page.click('[data-exemplo="seguro"]');
-  await page.waitForSelector("#painel:not([hidden])");
+  await page.click("#exemplo");
+  await page.waitForSelector("#resultado:not(:empty)");
+  await page.click("#limpar");
+  await page.click("#exemplo");
+  await page.waitForSelector("#resultado:not(:empty)");
 } finally {
   await navegador.close();
   servidor.close();
