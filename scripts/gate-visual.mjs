@@ -146,8 +146,8 @@ try {
     await congelarMovimento(pagina);
     await rodarAxe(pagina, `${vp.nome} inicial`);
     compararVisual(vp.nome, await pagina.screenshot({ fullPage: true }));
-    await pagina.click('[data-exemplo="vulneravel"]');
-    await pagina.waitForSelector("#painel:not([hidden])");
+    await pagina.click("#exemplo");
+    await pagina.waitForSelector("#resultado:not(:empty)");
     await rodarAxe(pagina, `${vp.nome} com resultado`);
     compararVisual(`${vp.nome}-resultado`, await pagina.screenshot({ fullPage: true }));
     ok(erros.length === 0, `console silencioso ${vp.nome}${erros.length ? ": " + erros.join(" | ") : ""}`);
@@ -163,8 +163,8 @@ try {
     const { contexto, pagina } = await prepararPagina(navegador, vp, erros);
     await pagina.goto(url, { waitUntil: "networkidle" });
     await congelarMovimento(pagina);
-    await pagina.click('[data-exemplo="vulneravel"]');
-    await pagina.waitForSelector("#painel:not([hidden])");
+    await pagina.click("#exemplo");
+    await pagina.waitForSelector("#resultado:not(:empty)");
     const medida = await pagina.evaluate(async () => {
       window.scrollTo(0, document.documentElement.scrollHeight);
       await new Promise((r) => setTimeout(r, 60));
