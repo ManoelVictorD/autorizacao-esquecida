@@ -31,9 +31,9 @@ jobs:
         run: npm run perf-budget
       - name: CLI nos exemplos
         run: |
-          node bin/autorizacao-esquecida.mjs examples/pagina-assinada.html --sw-conhecido /sw.js
-          node bin/autorizacao-esquecida.mjs examples/pagina-exposta.html && exit 1 || test $? -eq 2
-          node bin/autorizacao-esquecida.mjs examples/lockfile-espelho.json --json > /dev/null && exit 1 || test $? -eq 1
+          node bin/autorizacao-esquecida.mjs examples/extrato-sem-alerta.csv
+          node bin/autorizacao-esquecida.mjs examples/extrato-valor-subiu.csv && exit 1 || test $? -eq 1
+          node bin/autorizacao-esquecida.mjs examples/extrato-valor-subiu.csv --json > /dev/null && exit 1 || test $? -eq 1
   fuzz-mutacao:
     name: Fuzz e mutacao
     runs-on: ubuntu-latest
