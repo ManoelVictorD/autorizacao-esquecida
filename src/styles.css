@@ -1,0 +1,43 @@
+/* Autorizacao Esquecida: gaveta de recibos roxa e papel amarelo. */
+:root { --fundo: #241a3d; --painel: #322454; --tinta: #f4efff; --suave: #cfc3ec;
+  --papel: #f7d774; --verde: #4cc9a6; --alto: #f87171; --medio: #fbbf24; --borda: #4a3673; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--tinta);
+  font-family: "Segoe UI", system-ui, sans-serif; line-height: 1.55; }
+.pular { position: absolute; left: -9999px; } .pular:focus { left: 1rem; top: 1rem; background: var(--painel); padding: .5rem 1rem; z-index: 9; }
+.topo { padding: 3rem 1.25rem 1.5rem; } .topo > * { max-width: 72rem; margin-inline: auto; }
+.coord { text-transform: uppercase; letter-spacing: .14em; font-size: .8rem; color: var(--papel); }
+h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); margin: .25rem auto; line-height: 1.02; }
+h1 span { color: var(--papel); }
+.subtitulo { font-size: 1.15rem; max-width: 48rem; color: var(--suave); }
+.grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+  gap: 1.25rem; max-width: 72rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+.painel { background: var(--painel); border: 1px solid var(--borda); border-radius: 1rem; padding: 1.4rem; }
+textarea { width: 100%; margin-top: .6rem; padding: .9rem; border-radius: .8rem;
+  border: 1px solid var(--borda); background: var(--fundo); color: var(--tinta); font: inherit; }
+.acoes { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; align-items: center; }
+button, .arquivo { min-height: 3rem; padding: .7rem 1.2rem; border: 2px solid var(--papel);
+  border-radius: 999px; background: transparent; color: var(--papel);
+  font: inherit; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; }
+button.primario { background: var(--papel); color: #33270a; }
+.arquivo input { max-width: 9rem; }
+button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid var(--verde); outline-offset: 2px; }
+.autorizacoes li { margin: .5rem 0; }
+.risco-alto strong { color: var(--alto); } .risco-medio strong { color: var(--medio); }
+.roteiro { white-space: pre-wrap; background: var(--fundo); border: 1px solid var(--borda);
+  border-radius: .8rem; padding: 1rem; overflow-x: auto; }
+.vazio, .aviso { color: var(--suave); }
+.rodape { text-align: center; color: var(--suave); padding: 2rem 1rem; }
+button:hover { filter: brightness(1.12); }
+button:active { transform: translateY(1px); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  .painel { border: 1px solid CanvasText; background: Canvas; }
+  button, .arquivo { background: ButtonFace; color: ButtonText; border: 1px solid ButtonText; }
+  textarea { background: Field; color: FieldText; }
+  a { color: LinkText; }
+  :focus-visible { outline: 3px solid Highlight; }
+  ::selection { background: Highlight; color: HighlightText; }
+  button:disabled { color: GrayText; }
+}

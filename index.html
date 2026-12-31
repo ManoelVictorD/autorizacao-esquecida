@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autorização Esquecida: o Pix Automático que você não revisa</title>
+<meta name="description" content="Automação local que inventaria autorizações recorrentes do extrato exportado, aponta sem teto e valor subindo e gera roteiro de revisão no app do banco.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#241a3d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Autorização Esquecida: revise o débito que continua">
+<meta property="og:description" content="Extrato exportado entra; inventário, teto sugerido e roteiro de revisão saem, tudo local.">
+<meta property="og:url" content="https://manoelvictord.github.io/autorizacao-esquecida/">
+<meta property="og:image" content="https://manoelvictord.github.io/autorizacao-esquecida/screenshots/desktop.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<a class="pular" href="#ferramenta">Pular para a ferramenta</a>
+<header class="topo">
+  <p class="coord">Pix Automático · 11,98 milhões de pagamentos em nov/2026 · Banco Central via Alcance, dez/2026</p>
+  <h1>Autorização <span>Esquecida</span></h1>
+  <p class="subtitulo">Autorização esquecida continua debitando sem teto revisado, embora o pagador possa definir valor máximo e cancelar no app. Cole o extrato exportado e receba o inventário com roteiro de revisão. Nada sai do aparelho, nenhuma senha é pedida.</p>
+</header>
+<main class="grade" id="ferramenta">
+  <section class="painel" aria-labelledby="titulo-entrada">
+    <h2 id="titulo-entrada">Extrato exportado</h2>
+    <label for="entrada">Cole o extrato em CSV, JSON ou texto, ou carregue o exemplo sintético</label>
+    <textarea id="entrada" rows="10" placeholder="2026-11-10;Pix Automático Academia;139,90"></textarea>
+    <div class="acoes">
+      <button type="button" id="analisar" class="primario">Inventariar autorizações</button>
+      <button type="button" id="exemplo">Carregar exemplo sintético</button>
+      <label class="arquivo">Abrir arquivo <input id="arquivo" type="file" accept=".csv,.json,.txt"></label>
+      <button type="button" id="limpar">Limpar</button>
+    </div>
+    <p id="estado" role="status" aria-live="polite"></p>
+  </section>
+  <section class="painel" aria-labelledby="titulo-resultado">
+    <h2 id="titulo-resultado">Inventário e roteiro</h2>
+    <div id="resultado" aria-live="polite"><p class="vazio">O inventário aparece aqui: quem debita, quanto subiu, teto sugerido e o passo a passo no app do banco.</p></div>
+    <div class="acoes">
+      <button type="button" id="baixar">Baixar roteiro</button>
+      <button type="button" id="copiar">Copiar roteiro</button>
+    </div>
+    <p class="aviso">Esta automação não acessa seu banco nem cancela nada sozinha. Fonte: Banco Central via Alcance, dezembro de 2026, conferido em 31/12/2026, válido para revisão até 31/03/2027.</p>
+  </section>
+</main>
+<footer class="rodape"><p>Autorização Esquecida · automação local e gratuita · sem senha, sem coleta</p></footer>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
