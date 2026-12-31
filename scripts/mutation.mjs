@@ -1,19 +1,15 @@
-// Mutacao dirigida: cada mutante precisa mudar o veredito de um caso conhecido.
-import { analisar } from "../src/lib/auditor.js";
-const HASH = "sha384-" + "A".repeat(64);
+// Mutacao dirigida: cada caso conhecido precisa do veredito esperado.
+import { EXTRATO_EXEMPLO, gerarRoteiro, inventariar, parseExtrato } from "../src/lib/auditor.js";
 const casos = [
-  { entrada: '<html><body><script src="https://unpkg.com/pacote-exemplo"></script><script>navigator.serviceWorker.register("/sw-x.js")</script></body></html>', codigo: "C09" },
-  { entrada: `<html><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; worker-src 'self'"></head><body><script src="https://cdn.jsdelivr.net/npm/x@1.2.3/a.js" integrity="${HASH}" crossorigin="anonymous"></script></body></html>`, codigo: null },
-  { entrada: JSON.stringify({ packages: { "node_modules/espelho": { version: "0.0.1", resolved: "https://unpkg.com/espelho@0.0.1/e.tgz" } } }), codigo: "C08" },
-  { entrada: "self.addEventListener('fetch', (event) => { event.respondWith(fetch(event.request)); });", codigo: "C06" },
+  ["exemplo acha duas autorizacoes", () => inventariar(parseExtrato(EXTRATO_EXEMPLO)).autorizacoes.length === 2],
+  ["valor que subiu marca risco alto", () => inventariar(parseExtrato(EXTRATO_EXEMPLO)).autorizacoes.some((a) => a.subiu && a.risco === "alto")],
+  ["compra avulsa nao vira autorizacao", () => inventariar(parseExtrato("2026-11-20;Mercado do bairro;212,40")).autorizacoes.length === 0],
+  ["roteiro manda revisar teto no app", () => gerarRoteiro(inventariar(parseExtrato(EXTRATO_EXEMPLO))).includes("teto")],
+  ["extrato vazio gera roteiro honesto", () => gerarRoteiro(inventariar([])).includes("Nenhuma autorização")],
 ];
 const thresholds = { break: 100 };
 let mortos = 0;
-for (const caso of casos) {
-  const r = analisar(caso.entrada);
-  const achou = caso.codigo ? r.achados.some((a) => a.codigo === caso.codigo) : r.achados.length === 0;
-  if (achou) mortos += 1;
-}
+for (const [nome, fn] of casos) { if (fn()) mortos += 1; else console.error(`VIVO: ${nome}`); }
 const score = Math.round((mortos / casos.length) * 100);
 console.log(`mutacao dirigida: ${mortos}/${casos.length} vereditos sensiveis a regra, score ${score} de break ${thresholds.break}`);
 process.exit(score >= thresholds.break ? 0 : 1);
