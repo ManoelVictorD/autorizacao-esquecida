@@ -72,6 +72,8 @@ jobs:
           name: gate-visual-falha
           path: |
             tests/visual/atual-*.png
+            tests/visual/baseline-*.png
+            tests/visual/matriz/*.png
             tests/visual/diff-*.png
             tests/visual/matriz/*.png
           if-no-files-found: ignore

@@ -110,6 +110,7 @@ function compararVisual(nome, bufferAtual) {
   const caminhoBaseline = join(raiz, "tests", "visual", `baseline-${nome}.png`);
   const caminhoAtual = join(raiz, "tests", "visual", `atual-${nome}.png`);
   const caminhoDiff = join(raiz, "tests", "visual", `diff-${nome}.png`);
+  mkdirSync(join(raiz, "tests", "visual"), { recursive: true });
   if (atualizar || !existsSync(caminhoBaseline)) {
     writeFileSync(caminhoBaseline, bufferAtual);
     console.log(`ok - baseline visual ${nome} gravada (${bufferAtual.length} bytes)`);
