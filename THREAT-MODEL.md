@@ -12,3 +12,7 @@ O extrato financeiro da pessoa e a confiança de que nada é cancelado sem o toq
 - **Canário:** URL abaixo nunca acessada pelo projeto.
 
 - **Canary token (A49) plantado em 31/12/2026:** https://bacpqdghwz23u7qoym26ur78s.canarytokens.com/
+
+## Matriz de testes A65 (correção 2026-12-31)
+
+Unidade e componente em `tests/auditor.test.js`, integração do extrato ao roteiro, contrato de entrada do parser, E2E e UI nos três tamanhos, acessibilidade com axe, regressão visual com baseline, performance com orçamento, SAST, DAST, SCA, segredos, fuzz do parser e mutação dirigida com break. Camada sem superfície entra como não aplicável nomeada; camada com superfície sem teste reprova na auditoria recorrente.

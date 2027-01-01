@@ -10,7 +10,7 @@
   },
   "scripts": {
     "design-lint": "node scripts/design-lint.mjs",
-    "test": "node --test tests/auditor.test.js tests/ui.test.js tests/a132-qualidade.test.js tests/tabela-decisao-esp14.test.js",
+    "test": "node --test tests/auditor.test.js tests/ui.test.js tests/a132-qualidade.test.js tests/tabela-decisao-esp14.test.js tests/visual-qa.test.js",
     "check": "node scripts/check.mjs",
     "fuzz": "node scripts/fuzz.mjs",
     "mutation": "node scripts/mutation.mjs",

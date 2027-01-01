@@ -1,38 +1,46 @@
-# Runbook de operacao
+# Roteiro de operação: Autorização Esquecida
 
-Operacao do autorizacao-esquecida: pagina estatica no GitHub Pages, CLI
-local e nenhum servico operado com dado de usuario.
+Este documento serve para quem mantém a ferramenta que lê o extrato
+exportado e aponta autorização recorrente esquecida. Nada aqui pede
+senha de banco: o extrato entra colado ou por arquivo, e o roteiro de
+revisão é executado pela pessoa dentro do aplicativo do banco dela.
 
-## Sinais
+## Publicar e conferir a página
 
-- Uptime horario em `.github/workflows/uptime.yml`: falha abre issue de
-  alerta e a recuperacao fecha o ciclo.
-- SLO numerico em `docs/SLO.md` e plano em `INCIDENT-RESPONSE.md`.
-- security.txt publicado em `public/.well-known/security.txt`.
+A vitrine é estática e sai pelo Pages. Antes de subir, `npm test` e
+`npm run gate-visual` precisam passar, e o exemplo pronto da página
+tem que continuar achando as duas autorizações do extrato de exemplo.
+Se o exemplo mudar, a mudança é de regra e exige teste novo junto,
+nunca ajuste silencioso do esperado.
 
-## Resposta
+## Saúde do serviço
 
-1. Confirmar o alcance: Pages, repositorio, dependencias ou workflows.
-2. Conter: reverter o commit pelo historico, desativar o workflow
-   afetado e rotacionar segredo exposto antes de qualquer outra coisa.
-3. Rollback: republicar a versao anterior da pagina; o drill de
-   rollback roda no CI com RTO medido (job Drill de rollback).
-4. Corrigir na mesma passada, com teste que reproduz o problema.
-5. Re-verificar CI no HEAD, Pages ao vivo e alertas abertos.
-6. Registrar o ocorrido no CHANGELOG com data e causa.
+O monitoramento horário confirma a página no ar e o security.txt
+respondendo. Saúde de conteúdo é outra coisa: a fonte sobre Pix
+Automático tem validade declarada e o gate de frescor reprova quando
+vence, porque número velho de autorização vira conselho errado.
 
-## Release
+## Extrato que não é lido
 
-Tag SemVer dispara `.github/workflows/release.yml` com SBOM SPDX e
-atestacao de proveniencia. Correcao de release publicada sai em versao
-nova, nunca reescrevendo a tag.
+Quando alguém relata que nada foi achado, o diagnóstico começa pelo
+formato: separador, data e valor precisam seguir o desenho aceito por
+`src/lib/auditor.js`. Compra avulsa não vira autorização, e valor que
+subiu marca risco alto; se o relato mostrar autorização real fora da
+lista, o caso vira teste em `tests/auditor.test.js` antes da correção.
+Nenhum extrato de usuário é guardado para depurar: pede-se um trecho
+mascarado, sem nome e sem conta.
 
-## Postmortem sem culpa (ESP-10, 2026-12-23)
+## Reverter uma regra ruim
 
-Incidente relevante fechado ganha registro escrito neste repositorio:
-impacto, linha do tempo, causas contribuintes e acoes preventivas com
-dono e prazo, revisado antes de fechar. Sem apontar pessoa como causa:
-o sistema e que falhou. Fonte do criterio: Google SRE Book, capitulo
-15, Postmortem Culture, inserido no catalogo em 2026-12-22. Superficie
-operada aqui: pagina e CLI locais que analisam material colado, sem rede. A licao vira criterio, teste ou trava
-quando couber, e o registro fica ligado ao commit da correcao.
+Rollback aqui é voltar o commit da regra e republicar, conferindo o
+exemplo pronto em seguida. Como não há servidor nem dado guardado,
+não existe migração para desfazer; o risco é só a página voltar a
+aconselhar errado, por isso a reversão sai no mesmo dia do relato.
+
+## Escalação e contato
+
+Relato com dado bancário vai pelo canal privado de segurança do
+repositório, nunca por issue pública. O mantenedor responde com o
+trecho mascarado pedido, o teste que reproduz e a data da correção;
+quem relatou confere no aplicativo do banco se a autorização foi
+revista, porque a ferramenta aponta e quem cancela é a pessoa.
